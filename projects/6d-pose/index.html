@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebPage" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    
+    6D 位姿估计 - Dave Qi
+    </title>
+  
+
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+
+
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+
+
+<meta name="applicable-device" content="pc,mobile">
+<meta name="color-scheme" content="light dark" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<meta name="generator" content="Hugo 0.152.2" />
+
+
+<link rel="canonical" href="https://yunshangyue71.github.io/projects/6d-pose/" />
+
+
+
+
+<meta name="author" content="Dave Qi" /><meta name="description" content="物体 6D 位姿估计展示：对照同一帧、同一实例的 RGB、深度、完整掩膜与可见掩膜，查看相机和位姿标注，以及真实场景中的最终效果。" />
+
+
+
+
+
+
+
+
+
+<meta property="og:url" content="https://yunshangyue71.github.io/projects/6d-pose/">
+  <meta property="og:site_name" content="Dave Qi">
+  <meta property="og:title" content="6D 位姿估计">
+  <meta property="og:description" content="物体 6D 位姿估计展示：对照同一帧、同一实例的 RGB、深度、完整掩膜与可见掩膜，查看相机和位姿标注，以及真实场景中的最终效果。">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="projects">
+    <meta property="article:published_time" content="2026-12-11T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-11T00:00:00+00:00">
+
+  <meta itemprop="name" content="6D 位姿估计">
+  <meta itemprop="description" content="物体 6D 位姿估计展示：对照同一帧、同一实例的 RGB、深度、完整掩膜与可见掩膜，查看相机和位姿标注，以及真实场景中的最终效果。">
+  <meta itemprop="datePublished" content="2026-12-11T00:00:00+00:00">
+  <meta itemprop="dateModified" content="2026-12-11T00:00:00+00:00">
+  <meta itemprop="wordCount" content="5">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="6D 位姿估计">
+  <meta name="twitter:description" content="物体 6D 位姿估计展示：对照同一帧、同一实例的 RGB、深度、完整掩膜与可见掩膜，查看相机和位姿标注，以及真实场景中的最终效果。">
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/style.min.a0ae63bb9404f735c1a2045deae9e97f06e10118e5ad7befa80df30c5cd7fabc.css" integrity="sha256-oK5ju5QE9zXBogRd6unpfwbhARjlrXvvqA3zDFzX&#43;rw=" media="screen"
+  crossorigin="anonymous">
+
+
+
+<link rel="stylesheet" href="/css/custom333.css">
+
+
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+
+
+<link rel="stylesheet" href="/css/face-showcase.min.f4d4ce2706c8dd17d7fcc9e4c0e55588d5d4a972a9dd661a67cacadeb5ff9578.css" integrity="sha256-9NTOJwbI3RfX/MnkwOVViNXUqXKp3WYaZ8rK3rX/lXg=" crossorigin="anonymous"><link rel="stylesheet" href="/css/pose6d.min.417f4c2f117a0235579e5df8e5f352ec86e154457b67e28abd060dc83fee42b3.css" integrity="sha256-QX9MLxF6AjVXnl345fNS7IbhVEV7Z&#43;KKvQYNyD/uQrM=" crossorigin="anonymous">
+<script>
+  (function () {
+    var savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  })();
+</script>
+
+
+</head>
+
+<body>
+  <div id="back-to-top"></div>
+
+  <header class="site-header">
+    
+<div class="desktop-header">
+  <div class="desktop-header-logo">
+    <a href="/" class="logo">
+      
+      Dave Qi
+      
+    </a>
+  </div>
+
+  <nav class="desktop-navbar">
+    <ul id="menu" class="menu">
+      
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/face/">Face</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/projects/hand-texture/">Hand</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/body/">Body</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/projects/6d-pose/">6D Pose</a>
+        
+
+        
+
+      </li>
+      
+      <li class="menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/post/">post</a>
+        
+
+        
+
+      </li>
+      
+
+      
+      
+
+      
+
+      <li class="menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="menu-item">
+        <a class="menu-item-link" href="https://yunshangyue71.github.io/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+    
+
+<div class="mobile-header">
+  <div id="mobile-navbar" class="mobile-navbar">
+    <div id="mobile-navbar-icon" class="mobile-navbar-icon">
+      
+<svg aria-hidden="true" class="lucide lucide-menu hi-svg-inline icon--menu" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </div>
+    <div class="mobile-navbar-logo">
+      <a href="/" class="logo">Dave Qi</a>
+    </div>
+  </div>
+
+  <div id="mobile-menu-close-modal" class="mobile-menu-close-modal"></div>
+  <nav id="mobile-menu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      <li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/face/">Face</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/projects/hand-texture/">Hand</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/body/">Body</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/projects/6d-pose/">6D Pose</a>
+        
+        
+      </li><li class="mobile-menu-item">
+        
+        
+        
+        <a class="menu-item-link" href="/post/">post</a>
+        
+        
+      </li>
+      
+
+      
+
+      <li class="mobile-menu-item">
+        <a class="theme-toggle menu-item-link" href="javascript:void(0);">
+
+          
+<svg aria-hidden="true" class="lucide lucide-sun hi-svg-inline theme-icon-light" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+
+          
+<svg aria-hidden="true" class="lucide lucide-moon hi-svg-inline theme-icon-dark" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+
+        </a>
+      </li>
+
+      <li class="mobile-menu-item">
+        <a class="menu-item-link" href="https://yunshangyue71.github.io/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+          title="rss" target="_blank">
+          
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline icon--rss" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        </a>
+        
+      </li>
+    </ul>
+  </nav>
+</div>
+
+  </header>
+
+  
+
+  
+
+
+
+  <main id="main" class="main pico container">
+    
+
+
+<article class="face-showcase pose6d-showcase" lang="zh-CN">
+  <a class="face-back" href="/#pose6d-project-title">← 返回作品</a>
+  <header class="face-hero">
+    <div class="face-hero-copy"><p class="face-eyebrow">COMPUTER VISION / OBJECT POSE</p><h1>6D 位姿估计<span>6D object pose estimation</span></h1><p class="face-lead">从合成训练数据，<br>到真实场景中的位姿预测。</p><p class="face-intro">对照同一帧、同一实例的彩色图、深度图与目标掩膜，查看对应标注和最终效果。</p><div class="face-actions"><a class="face-button" href="#pose6d-samples">查看训练样例 <span aria-hidden="true">↓</span></a><a class="face-text-link" href="#pose6d-result">查看最终效果 ↗</a></div><dl class="face-counts"><div><dt>对应图像类型</dt><dd>04</dd></div><div><dt>旋转与平移</dt><dd>6D</dd></div></dl></div>
+    <figure class="face-hero-visual pose6d-hero-visual"><a class="pose6d-image" href="/projects/6d-pose/result.png" target="_blank" rel="noopener" aria-label="查看原图：6D 位姿估计最终效果图，包含检测框与预测坐标轴"><img src="/projects/6d-pose/result_hu_77950beb939f7e00.webp" width="960" height="780" alt="6D 位姿估计最终效果图，包含检测框与预测坐标轴" loading="eager" decoding="async"></a><figcaption><span>FINAL RESULT</span><span>真实场景位姿预测</span></figcaption></figure>
+  </header>
+
+  <section class="face-section" id="pose6d-samples" aria-labelledby="pose6d-samples-title">
+    <div class="face-section-heading"><div><p class="face-eyebrow">MATCHED TRAINING SAMPLE</p><h2 id="pose6d-samples-title">同一目标的四种数据</h2></div><p>各选一张，保持帧号与实例编号对应。</p></div>
+    <dl class="pose6d-sample-meta"><div><dt>场景</dt><dd>000000</dd></div><div><dt>帧号</dt><dd>000011</dd></div><div><dt>实例</dt><dd>000000</dd></div><div><dt>目标类别 ID</dt><dd>1</dd></div></dl>
+    <figure class="pose6d-scene"><a class="pose6d-image" href="/projects/6d-pose/rgb-000011.jpg" target="_blank" rel="noopener" aria-label="查看原图：所选帧 000011 的完整 RGB 合成训练场景"><img src="/projects/6d-pose/rgb-000011_hu_b90c73e897718b48.webp" width="1200" height="975" alt="所选帧 000011 的完整 RGB 合成训练场景" loading="lazy" decoding="async"></a><figcaption><span>RGB · 完整训练场景</span><span>1600 × 1300 px</span></figcaption></figure>
+    <div class="pose6d-gallery-heading"><p>四张预览使用同一裁剪窗口，便于观察目标细节；点击图片查看完整原图。</p><div class="pose6d-view-switch" role="group" aria-label="训练数据预览范围" hidden><button type="button" data-sample-mode="crop" aria-pressed="true">局部对照</button><button type="button" data-sample-mode="full" aria-pressed="false">完整画幅</button></div></div>
+    <div class="pose6d-sample-grid">
+      
+      
+      
+      <figure class="pose6d-sample-card" data-sample-kind="rgb"><a class="pose6d-image" href="/projects/6d-pose/rgb-000011.jpg" target="_blank" rel="noopener" aria-label="查看原图：RGB 彩色图"><img src="/projects/6d-pose/rgb-preview.png" data-sample-image data-crop="/projects/6d-pose/rgb-preview.png" data-full="/projects/6d-pose/rgb-000011.jpg" width="256" height="256" alt="RGB 彩色图 · 帧 000011 / 实例 000000" loading="lazy" decoding="async"></a><figcaption><span class="face-eyebrow">RGB image</span><h3>RGB 彩色图</h3><p>合成场景中的彩色图像，保留目标物体、背景与遮挡关系。</p><code>rgb/000011.jpg</code></figcaption></figure>
+      
+      
+      
+      <figure class="pose6d-sample-card" data-sample-kind="depth"><a class="pose6d-image" href="/projects/6d-pose/depth-000011_000000.png" target="_blank" rel="noopener" aria-label="查看原图：目标深度图"><img src="/projects/6d-pose/depth-preview.png" data-sample-image data-crop="/projects/6d-pose/depth-preview.png" data-full="/projects/6d-pose/depth-preview-full.png" width="256" height="256" alt="目标深度图 · 帧 000011 / 实例 000000" loading="lazy" decoding="async"></a><figcaption><span class="face-eyebrow">Instance depth</span><h3>目标深度图</h3><p>同一目标实例的 16 位深度数据；颜色按有效深度范围归一化，仅用于预览。</p><code>depth/000011_000000.png</code></figcaption></figure>
+      
+      
+      
+      <figure class="pose6d-sample-card" data-sample-kind="mask"><a class="pose6d-image" href="/projects/6d-pose/mask-000011_000000.png" target="_blank" rel="noopener" aria-label="查看原图：完整目标掩膜"><img src="/projects/6d-pose/mask-preview.png" data-sample-image data-crop="/projects/6d-pose/mask-preview.png" data-full="/projects/6d-pose/mask-000011_000000.png" width="256" height="256" alt="完整目标掩膜 · 帧 000011 / 实例 000000" loading="lazy" decoding="async"></a><figcaption><span class="face-eyebrow">Full object mask</span><h3>完整目标掩膜</h3><p>目标物体的完整轮廓，包含被其他物体遮挡的部分。</p><code>mask/000011_000000.png</code></figcaption></figure>
+      
+      
+      
+      <figure class="pose6d-sample-card" data-sample-kind="mask_visib"><a class="pose6d-image" href="/projects/6d-pose/mask-visib-000011_000000.png" target="_blank" rel="noopener" aria-label="查看原图：可见目标掩膜"><img src="/projects/6d-pose/mask_visib-preview.png" data-sample-image data-crop="/projects/6d-pose/mask_visib-preview.png" data-full="/projects/6d-pose/mask-visib-000011_000000.png" width="256" height="256" alt="可见目标掩膜 · 帧 000011 / 实例 000000" loading="lazy" decoding="async"></a><figcaption><span class="face-eyebrow">Visible object mask</span><h3>可见目标掩膜</h3><p>当前画面中实际可见的目标区域，用于对照遮挡情况。</p><code>mask_visib/000011_000000.png</code></figcaption></figure>
+      
+    </div>
+    <div class="pose6d-data-notes"><div><strong>深度预览</strong><div class="pose6d-depth-scale" aria-hidden="true"></div><p><span>465</span><span>536</span></p><small>目标有效深度的原始数值范围 · uint16 · depth_scale = 1</small></div><div><strong>可见区域占比 72.63%</strong><p>完整掩膜 7201 像素，可见掩膜 5230 像素，均对应同一个目标实例。</p></div></div>
+  </section>
+
+  <section class="face-section" id="pose6d-annotations" aria-labelledby="pose6d-annotations-title">
+    <div class="face-section-heading"><div><p class="face-eyebrow">CAMERA & POSE LABELS</p><h2 id="pose6d-annotations-title">对应的相机与位姿标注</h2></div><p>从所选帧中提取相机参数与目标实例标签。</p></div>
+    <div class="pose6d-annotation-grid">
+      <div class="pose6d-annotation-card"><h3>相机参数</h3><p><code>scene_camera.json</code> 中帧 000011 的记录，包含相机内参、世界到相机的变换和深度比例。</p><details><summary>展开相机参数</summary><pre><code>{
+  &#34;11&#34;: {
+    &#34;cam_K&#34;: [
+      521.169019369147,
+      0.0,
+      804.4451784246892,
+      0.0,
+      521.169019369147,
+      649.1614020083448,
+      0.0,
+      0.0,
+      1.0
+    ],
+    &#34;cam_R_w2c&#34;: [
+      0.9227630641892048,
+      -0.3852330637893073,
+      0.010192640647898096,
+      -0.3655570573868271,
+      -0.8833909552230793,
+      -0.29323787013985225,
+      0.12196900357457355,
+      0.26686309625148497,
+      -0.9559851611987359
+    ],
+    &#34;cam_t_w2c&#34;: [
+      159.07525566747455,
+      -51.093096335994716,
+      532.0677784988742
+    ],
+    &#34;depth_scale&#34;: 1.0
+  }
+}
+</code></pre></details><a class="face-text-link" href="/projects/6d-pose/sample-camera.json" download>下载该帧相机参数 ↓</a></div>
+      <div class="pose6d-annotation-card"><h3>目标位姿标签</h3><p><code>scene_gt.json</code> 中帧 000011、实例 000000 的记录：<code>cam_R_m2c</code>、<code>cam_t_m2c</code> 与 <code>obj_id</code>。</p><details><summary>展开目标位姿</summary><pre><code>{
+  &#34;11&#34;: [
+    {
+      &#34;cam_R_m2c&#34;: [
+        0.6719961762428284,
+        -0.4355718791484833,
+        0.5989142656326294,
+        0.169338196516037,
+        0.8776892423629761,
+        0.4483148157596588,
+        -0.7209339141845703,
+        -0.1998467743396759,
+        0.6635627746582031
+      ],
+      &#34;cam_t_m2c&#34;: [
+        246.79791259765625,
+        -25.32499122619629,
+        521.941162109375
+      ],
+      &#34;obj_id&#34;: 1
+    }
+  ]
+}
+</code></pre></details><a class="face-text-link" href="/projects/6d-pose/sample-pose.json" download>下载该实例位姿标签 ↓</a></div>
+    </div>
+  </section>
+
+  <section class="face-section" id="pose6d-result" aria-labelledby="pose6d-result-title">
+    <div class="face-section-heading"><div><p class="face-eyebrow">FINAL RESULT / REAL SCENE</p><h2 id="pose6d-result-title">最终效果</h2></div><p>真实场景演示，点击查看完整分辨率。</p></div>
+    <figure class="pose6d-result"><a class="pose6d-image" href="/projects/6d-pose/result.png" target="_blank" rel="noopener" aria-label="查看原图：6dpose.png 原始最终效果：真实画面中的目标框与姿态预测坐标轴"><img src="/projects/6d-pose/result_hu_b4c4530192741164.webp" width="1400" height="1138" alt="6dpose.png 原始最终效果：真实画面中的目标框与姿态预测坐标轴" loading="lazy" decoding="async"></a><figcaption><span>6dpose.png · 最终效果图</span><a class="face-text-link" href="/projects/6d-pose/result.png" download>下载原图 ↓</a></figcaption></figure>
+    <ul class="pose6d-result-legend" aria-label="效果图标注"><li><span class="pose6d-cyan"></span>square bbox</li><li><span class="pose6d-yellow"></span>input bbox</li><li><span class="pose6d-axis"></span>预测位姿坐标轴</li></ul><p class="pose6d-result-note">上方四类数据来自合成训练场景；此图是单独的真实场景预测展示。</p>
+  </section>
+  <div class="face-end"><a class="face-text-link" href="/#pose6d-project-title">返回全部作品 ↗</a></div>
+</article>
+
+<script src="/js/pose6d.min.4f3de9f4800b08eb216a12bb3601fcbec9e9d12a31518b38a7f07a99a02e8051.js" integrity="sha256-Tz3p9IALCOshahK7NgH8vsnp0SoxUYs4p/B6maAugFE=" crossorigin="anonymous" defer></script>
+
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="social-icon-links">
+  
+
+
+
+
+<a href="https://yunshangyue71.github.io/index.xml" rel="noopener alternate" type="application/rss&#43;xml" class="social-icon-link" title="rss"
+  target="_blank">
+  
+<svg aria-hidden="true" class="lucide lucide-rss hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+</a>
+
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+     -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        
+<svg aria-hidden="true" class="lucide lucide-heart hi-svg-inline" fill="none" height="1em" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </i>
+    </span><span class="author">
+      Dave Qi
+      
+    </span></span>
+
+  
+  
+
+  
+</div>
+
+  </footer>
+
+  
+
+
+
+
+<script type="text/javascript" src="/js/main.deccf41a28c9df338cee55686d7efe110184a817f40b32c263ff28866a9da0b9.js" integrity="sha256-3sz0GijJ3zOM7lVobX7&#43;EQGEqBf0CzLCY/8ohmqdoLk=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

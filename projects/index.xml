@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Projects on Dave Qi</title>
+    <link>https://yunshangyue71.github.io/projects/</link>
+    <description>Recent content in Projects on Dave Qi</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
+    
+        <atom:link href="https://yunshangyue71.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    <item>
+      <title>6D 位姿估计</title>
+      <link>https://yunshangyue71.github.io/projects/6d-pose/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://yunshangyue71.github.io/projects/6d-pose/</guid>
+      
+        <description>从合成训练数据到真实场景位姿预测，展示对应的数据样例与最终效果图。</description>
+      
+    </item>
+    
+    <item>
+      <title>手部视觉项目</title>
+      <link>https://yunshangyue71.github.io/projects/hand-texture/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+      <guid>https://yunshangyue71.github.io/projects/hand-texture/</guid>
+      
+        <description>手部纹理生成与 NailBeauty 虚拟美甲：三维手部重建、UV 纹理融合及端侧指甲检测与分割演示。</description>
+      
+    </item>
+    
+  </channel>
+</rss>

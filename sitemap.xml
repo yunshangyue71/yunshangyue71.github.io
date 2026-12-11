@@ -2,12 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://yunshangyue71.github.io/face/3dmm-flame/</loc>
-    <lastmod>2025-11-10T00:00:00+00:00</lastmod>
+    <loc>https://yunshangyue71.github.io/projects/6d-pose/</loc>
+    <lastmod>2026-12-11T00:00:00+00:00</lastmod>
   </url>
   
   <url>
     <loc>https://yunshangyue71.github.io/</loc>
+    <lastmod>2026-12-11T00:00:00+00:00</lastmod>
+  </url>
+  
+  <url>
+    <loc>https://yunshangyue71.github.io/projects/</loc>
+    <lastmod>2026-12-11T00:00:00+00:00</lastmod>
+  </url>
+  
+  <url>
+    <loc>https://yunshangyue71.github.io/projects/hand-texture/</loc>
+    <lastmod>2026-12-11T00:00:00+00:00</lastmod>
+  </url>
+  
+  <url>
+    <loc>https://yunshangyue71.github.io/face/3dmm-flame/</loc>
     <lastmod>2025-11-10T00:00:00+00:00</lastmod>
   </url>
   
@@ -30,7 +45,15 @@
   </url>
   
   <url>
+    <loc>https://yunshangyue71.github.io/body/</loc>
+  </url>
+  
+  <url>
     <loc>https://yunshangyue71.github.io/post/</loc>
+  </url>
+  
+  <url>
+    <loc>https://yunshangyue71.github.io/calibration/</loc>
   </url>
   
 </urlset>
