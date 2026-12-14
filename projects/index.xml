@@ -29,7 +29,7 @@
       
       <guid>https://yunshangyue71.github.io/projects/hand-texture/</guid>
       
-        <description>手部纹理生成与 NailBeauty 虚拟美甲：三维手部重建、UV 纹理融合及端侧指甲检测与分割演示。</description>
+        <description>更新手部纹理生成：基于 MANO 的双视角 UV 投影、颜色对齐检查、分片内填充与接缝修正，附最新旋转及握拳渲染。</description>
       
     </item>
     

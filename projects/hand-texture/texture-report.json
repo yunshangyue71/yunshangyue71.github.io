@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-14",
+  "observed_uv_coverage": 0.7979418381801516,
+  "uv_padding": 8,
+  "color_alignment": {
+    "pairs": [],
+    "references": [
+      "000000",
+      "000104"
+    ],
+    "components": [
+      0,
+      1
+    ],
+    "channel_order": "BGR",
+    "color_space": "sRGB pixel values; multiplicative gains",
+    "sample_stride": 4,
+    "min_overlap_weight": 0.15,
+    "min_overlap_texels": 128,
+    "gain_limit": 1.4,
+    "regularization": 0.01,
+    "weight_normalization": "per-view positive weight 95th percentile; alignment only",
+    "weight_scales": {
+      "000000": 0.05770924314856529,
+      "000104": 0.054281219840049744
+    },
+    "gains_bgr": {
+      "000000": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "000104": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "seam_refinement": {
+    "enabled": true,
+    "band_width": 12,
+    "strength": 8.0,
+    "correction_limit": 24.0,
+    "seam_edges": 113,
+    "matched_pairs": 910,
+    "band_texels": 22168,
+    "mae_before": 1.1461544036865234,
+    "mae_after": 0.1189795657992363,
+    "max_correction": 24.0
+  },
+  "fill_method": "nearest observed texel within each UV chart; empty charts stay empty; display approximation only"
+}
